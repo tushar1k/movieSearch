@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+  font-family: "Inter", sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: black;
+  margin: 0;
+}
+
+/* layout */
+
+.app {
+  margin-top: 2%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.app2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app3 {
+  width: 100%;
+}
+
+.content {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  width: 100%;
+  align-items: flex-start;
+}
+
+/* search */
+
+.search {
+  width: 80%;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: none;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #ff3d00;
+  color: white;
+}
+
+/* movies grid */
+
+.movies {
+  flex: 1;
+  min-width: 0;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  padding-bottom: 40px;
+}
+
+/* movie card */
+
+.movie-card {
+  padding: 5px;
+  background: #1e1e1e;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  color: white;
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.movie-card h3 {
+  font-size: 16px;
+  margin: 10px 0 5px;
+}
+
+.movie-card p {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* movie details panel */
+
+.movie-details {
+  width: 380px;
+  flex-shrink: 0;
+  background: #111;
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+
+  /* smooth slide-in */
+  transform: translate3d(20px, 0, 0);
+  opacity: 0;
+  animation: slideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+  will-change: transform, opacity;
+}
+
+/* details content */
+
+.details-content {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+/* poster */
+
+.details-content img {
+  width: 200px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* text */
+
+.detail-text {
+  flex: 1;
+  line-height: 1.5;
+}
+
+/* close button */
+
+.close-btn {
+  background: none;
+  color: white;
+  border: none;
+  font-size: 20px;
+  float: right;
+  cursor: pointer;
+}
+
+/* animations */
+
+@keyframes slideIn {
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.movie-details.exit {
+  animation: slideOut 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes slideOut {
+  to {
+    transform: translate3d(20px, 0, 0);
+    opacity: 0;
+  }
+}
